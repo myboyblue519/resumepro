@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Dashboard</title>
+    <style>
+        :root {
+            --bg-primary: linear-gradient(135deg, #e8eef7 0%, #f5f1e8 100%);
+            --bg-secondary: linear-gradient(135deg, #fefdfb 0%, #f9f7f3 100%);
+            --bg-card: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(249, 247, 243, 0.8) 100%);
+            --text-primary: #1a1a2e;
+            --text-secondary: #5a5a6a;
+            --border: rgba(79, 195, 247, 0.12);
+            --accent: #2196f3;
+            --accent-light: #4fc3f7;
+            --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            --shadow-md: 0 12px 30px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-header {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.5) 100%);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .btn-header:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(79, 195, 247, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 12px 30px rgba(79, 195, 247, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        #themeToggle {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        /* MAIN CONTAINER */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 1.5rem 0;
+        }
+
+        .sidebar-section {
+            padding: 0 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 0.75rem;
+            padding: 0 0.5rem;
+        }
+
+        .sidebar-item {
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: transparent;
+        }
+
+        .sidebar-item:hover {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.1) 0%, rgba(96, 165, 250, 0.05) 100%);
+            color: var(--accent);
+            border-left-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        .sidebar-item.active {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.15) 0%, rgba(96, 165, 250, 0.08) 100%);
+            color: var(--accent);
+            border-left-color: var(--accent);
+            font-weight: 600;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-item-icon {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        .new-chat-btn {
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            border: none;
+            color: white;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            margin: 1rem;
+            width: calc(100% - 2rem);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: 0 8px 20px rgba(79, 195, 247, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(79, 195, 247, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        /* CONTENT AREA */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content-main {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .content-header {
+            margin-bottom: 2rem;
+        }
+
+        .content-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .content-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* CONTENT PANELS */
+        .content-panel {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .content-panel.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* STATS PANEL */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 247, 243, 0.9) 100%);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-light), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-detail {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* RESUME LIST */
+        .resume-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resume-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .resume-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 247, 243, 0.9) 100%);
+        }
+
+        .resume-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .resume-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .resume-badge {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.15) 0%, rgba(96, 165, 250, 0.08) 100%);
+            color: var(--accent);
+            padding: 0.3rem 0.8rem;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid var(--border);
+        }
+
+        .resume-details {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .resume-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: auto;
+        }
+
+        .btn-small {
+            flex: 1;
+            padding: 0.6rem;
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.5) 100%);
+            color: var(--accent);
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-small:hover {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.15) 0%, rgba(96, 165, 250, 0.08) 100%);
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* JOB DESCRIPTIONS */
+        .job-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .job-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .job-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .job-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .job-company {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .job-details {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .job-detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .job-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-job {
+            flex: 1;
+            padding: 0.65rem 1rem;
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            border: none;
+            color: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 18px rgba(79, 195, 247, 0.25);
+        }
+
+        .btn-job:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(79, 195, 247, 0.35);
+        }
+
+        .btn-job-secondary {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.5) 100%);
+            border: 1px solid var(--border);
+            color: var(--accent);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-job-secondary:hover {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.15) 0%, rgba(96, 165, 250, 0.08) 100%);
+            border-color: var(--accent);
+        }
+
+        /* INPUT AREA */
+        .input-area {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+            padding: 1.5rem 2rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-end;
+            min-height: 80px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .input-form {
+            display: flex;
+            gap: 1rem;
+            flex: 1;
+            align-items: flex-end;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-wrapper label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        #contentInput {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0.5) 100%);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            font-family: inherit;
+            resize: none;
+            max-height: 120px;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        #contentInput::placeholder {
+            color: var(--text-secondary);
+        }
+
+        #contentInput:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
+            box-shadow: var(--shadow-md);
+        }
+
+        .input-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn-submit {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            border: none;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(79, 195, 247, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(79, 195, 247, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* INTRO POPUPS - MOBILE OPTIMIZED */
+        .intro-popup {
+            position: fixed;
+            z-index: 1000;
+            pointer-events: auto;
+        }
+
+        .intro-popup-content {
+            background: linear-gradient(135deg, #fefdfb 0%, #f9f7f3 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.2rem;
+            max-width: 280px;
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            animation: popupSlide 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+
+        @keyframes popupSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-15px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .intro-arrow {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-top: 10px solid #fefdfb;
+            bottom: -9px;
+            left: 20px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.08));
+        }
+
+        .intro-close {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 0;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .intro-close:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.3) 0%, rgba(96, 165, 250, 0.2) 100%);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+                padding: 1rem 0;
+            }
+
+            .content-main {
+                padding: 1.5rem;
+            }
+
+            .resume-list, .job-list {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .input-area {
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .input-form {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .input-actions {
+                width: 100%;
+            }
+
+            .btn-submit {
+                width: 100%;
+            }
+
+            /* Mobile popup positioning */
+            .intro-popup-content {
+                max-width: calc(100vw - 2rem);
+                margin: 0 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sidebar {
+                display: none;
+            }
+
+            .header {
+                padding: 0.75rem 1rem;
+                height: auto;
+                flex-wrap: wrap;
+                gap: 0.75rem;
+            }
+
+            .header-left {
+                gap: 0.75rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .header-title {
+                font-size: 0.9rem;
+            }
+
+            .btn-header {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .header-actions {
+                gap: 0.5rem;
+            }
+
+            .content-main {
+                padding: 1rem;
+            }
+
+            .content-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resume-list, .job-list {
+                grid-template-columns: 1fr;
+            }
+
+            .resume-card, .job-card {
+                padding: 1rem;
+            }
+
+            .resume-title {
+                font-size: 1rem;
+            }
+
+            .job-title {
+                font-size: 1.1rem;
+            }
+
+            .input-area {
+                padding: 0.75rem;
+                min-height: auto;
+            }
+
+            .input-wrapper label {
+                font-size: 0.75rem;
+            }
+
+            #contentInput {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.9rem;
+            }
+
+            .btn-submit {
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+
+            /* MOBILE POPUP - CENTERED AND SAFE */
+            .intro-popup {
+                top: 50% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%);
+                width: 100%;
+                max-width: calc(100vw - 2rem);
+                padding: 1rem;
+            }
+
+            .intro-popup-content {
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .intro-arrow {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- FEATURE INTRO POPUPS -->
+    <div id="introPopup" class="intro-popup" style="display: none;">
+        <div class="intro-popup-content">
+            <button class="intro-close" onclick="closeIntro()">✕</button>
+            <div class="intro-arrow"></div>
+            <p id="introText"></p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <div class="logo">📄 ResumePro</div>
+            <div class="header-title">Dashboard</div>
+        </div>
+        <div class="header-actions">
+            <button class="btn-header btn-primary" id="newResume">+ New Resume</button>
+            <button class="btn-header" id="settings">⚙️ Settings</button>
+            <button class="btn-header" id="themeToggle">🌙</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <div class="main-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <button class="new-chat-btn">➕ New Resume</button>
+
+            <!-- My Resumes -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">My Resumes</div>
+                <div class="sidebar-item active" data-panel="resumes">
+                    <span class="sidebar-item-icon">📋</span>
+                    <span>All Resumes</span>
+                </div>
+                <div class="sidebar-item" data-panel="drafts">
+                    <span class="sidebar-item-icon">📝</span>
+                    <span>Drafts</span>
+                </div>
+                <div class="sidebar-item" data-panel="optimized">
+                    <span class="sidebar-item-icon">⚡</span>
+                    <span>AI Optimized</span>
+                </div>
+            </div>
+
+            <!-- Resources -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">Resources</div>
+                <div class="sidebar-item" data-panel="job-descriptions">
+                    <span class="sidebar-item-icon">🎯</span>
+                    <span>Job Descriptions</span>
+                </div>
+                <div class="sidebar-item" data-panel="templates">
+                    <span class="sidebar-item-icon">🎨</span>
+                    <span>Templates</span>
+                </div>
+                <div class="sidebar-item" data-panel="cover-letters">
+                    <span class="sidebar-item-icon">✉️</span>
+                    <span>Cover Letters</span>
+                </div>
+            </div>
+
+            <!-- Analytics -->
+            <div class="sidebar-section">
+                <div class="sidebar-title">Analytics</div>
+                <div class="sidebar-item" data-panel="stats">
+                    <span class="sidebar-item-icon">📊</span>
+                    <span>Dashboard Stats</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENT AREA -->
+        <div class="content-area">
+            <!-- MAIN CONTENT -->
+            <div class="content-main">
+                <!-- RESUMES PANEL -->
+                <div class="content-panel active" id="resumes-panel">
+                    <div class="content-header">
+                        <h1>My Resumes</h1>
+                        <p>Manage and optimize your resumes for different roles</p>
+                    </div>
+                    <div class="resume-list" id="resumeList">
+                        <div class="resume-card">
+                            <div class="resume-header">
+                                <div class="resume-title">Product Manager</div>
+                                <div class="resume-badge">⚡ Optimized</div>
+                            </div>
+                            <div class="resume-details">
+                                <strong>Target Role:</strong> Senior PM at Tech Company<br>
+                                <strong>Last Modified:</strong> Dec 3, 2025<br>
+                                <strong>Status:</strong> Ready to send
+                            </div>
+                            <div class="resume-actions">
+                                <button class="btn-small">Preview</button>
+                                <button class="btn-small">Edit</button>
+                                <button class="btn-small">Download</button>
+                            </div>
+                        </div>
+
+                        <div class="resume-card">
+                            <div class="resume-header">
+                                <div class="resume-title">Software Engineer</div>
+                                <div class="resume-badge">📝 Draft</div>
+                            </div>
+                            <div class="resume-details">
+                                <strong>Target Role:</strong> Backend Engineer<br>
+                                <strong>Last Modified:</strong> Dec 1, 2025<br>
+                                <strong>Status:</strong> Needs optimization
+                            </div>
+                            <div class="resume-actions">
+                                <button class="btn-small">Preview</button>
+                                <button class="btn-small">Edit</button>
+                                <button class="btn-small">Optimize</button>
+                            </div>
+                        </div>
+
+                        <div class="resume-card">
+                            <div class="resume-header">
+                                <div class="resume-title">Data Analyst</div>
+                                <div class="resume-badge">📋 Active</div>
+                            </div>
+                            <div class="resume-details">
+                                <strong>Target Role:</strong> Data Science Analyst<br>
+                                <strong>Last Modified:</strong> Nov 28, 2025<br>
+                                <strong>Status:</strong> Ready to send
+                            </div>
+                            <div class="resume-actions">
+                                <button class="btn-small">Preview</button>
+                                <button class="btn-small">Edit</button>
+                                <button class="btn-small">Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- JOB DESCRIPTIONS PANEL -->
+                <div class="content-panel" id="job-descriptions-panel">
+                    <div class="content-header">
+                        <h1>Job Descriptions</h1>
+                        <p>Paste job descriptions to generate optimized resumes</p>
+                    </div>
+                    <div class="job-list" id="jobList">
+                        <div class="job-card">
+                            <div class="job-title">Senior Product Manager</div>
+                            <div class="job-company">TechCorp Inc.</div>
+                            <div class="job-details">
+                                <div class="job-detail-item">💼 San Francisco, CA</div>
+                                <div class="job-detail-item">💰 $180-220K</div>
+                                <div class="job-detail-item">⏰ 5-7 yrs exp</div>
+                            </div>
+                            <div class="job-description">
+                                We're looking for an experienced Product Manager to lead our AI/ML initiatives. You'll work with cross-functional teams, define product strategy, and drive technical excellence. Requirements include experience with B2B SaaS, data-driven decision making, and strong communication skills...
+                            </div>
+                            <div class="job-actions">
+                                <button class="btn-job">Create Resume</button>
+                                <button class="btn-job btn-job-secondary">Save</button>
+                            </div>
+                        </div>
+
+                        <div class="job-card">
+                            <div class="job-title">Full Stack Engineer</div>
+                            <div class="job-company">StartupXYZ</div>
+                            <div class="job-details">
+                                <div class="job-detail-item">💼 New York, NY</div>
+                                <div class="job-detail-item">💰 $140-180K</div>
+                                <div class="job-detail-item">⏰ 3-5 yrs exp</div>
+                            </div>
+                            <div class="job-description">
+                                Join our early-stage startup building the future of fintech. We need a talented full-stack engineer comfortable with React, Node.js, and cloud infrastructure. You'll have ownership over features from conception to production and direct impact on our product...
+                            </div>
+                            <div class="job-actions">
+                                <button class="btn-job">Create Resume</button>
+                                <button class="btn-job btn-job-secondary">Save</button>
+                            </div>
+                        </div>
+
+                        <div class="job-card">
+                            <div class="job-title">Data Science Lead</div>
+                            <div class="job-company">Analytics Pro</div>
+                            <div class="job-details">
+                                <div class="job-detail-item">💼 Remote</div>
+                                <div class="job-detail-item">💰 $160-200K</div>
+                                <div class="job-detail-item">⏰ 6+ yrs exp</div>
+                            </div>
+                            <div class="job-description">
+                                Lead a team of data scientists building predictive models and analytics platforms. We're looking for someone with deep ML expertise, proven leadership experience, and the ability to communicate insights to non-technical stakeholders. Background in Python, SQL, and cloud platforms required...
+                            </div>
+                            <div class="job-actions">
+                                <button class="btn-job">Create Resume</button>
+                                <button class="btn-job btn-job-secondary">Save</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COVER LETTERS PANEL -->
+                <div class="content-panel" id="cover-letters-panel">
+                    <div class="content-header">
+                        <h1>Cover Letters</h1>
+                        <p>View and manage generated cover letters</p>
+                    </div>
+                    <div class="resume-list" id="coverLetterList">
+                        <div class="resume-card">
+                            <div class="resume-header">
+                                <div class="resume-title">TechCorp Product Manager</div>
+                                <div class="resume-badge">✉️ Generated</div>
+                            </div>
+                            <div class="resume-details">
+                                <strong>Company:</strong> TechCorp Inc.<br>
+                                <strong>Position:</strong> Senior PM<br>
+                                <strong>Created:</strong> Dec 2, 2025
+                            </div>
+                            <div class="resume-actions">
+                                <button class="btn-small">Preview</button>
+                                <button class="btn-small">Edit</button>
+                                <button class="btn-small">Copy</button>
+                            </div>
+                        </div>
+
+                        <div class="resume-card">
+                            <div class="resume-header">
+                                <div class="resume-title">StartupXYZ Engineer</div>
+                                <div class="resume-badge">✉️ Generated</div>
+                            </div>
+                            <div class="resume-details">
+                                <strong>Company:</strong> StartupXYZ<br>
+                                <strong>Position:</strong> Full Stack Engineer<br>
+                                <strong>Created:</strong> Nov 30, 2025
+                            </div>
+                            <div class="resume-actions">
+                                <button class="btn-small">Preview</button>
+                                <button class="btn-small">Edit</button>
+                                <button class="btn-small">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STATS PANEL -->
+                <div class="content-panel" id="stats-panel">
+                    <div class="content-header">
+                        <h1>Dashboard Statistics</h1>
+                        <p>Track your progress and usage metrics</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-label">Total Resumes</div>
+                            <div class="stat-value">3</div>
+                            <div class="stat-detail">+1 this week</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Optimized Resumes</div>
+                            <div class="stat-value">2</div>
+                            <div class="stat-detail">with AI enhancement</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Cover Letters</div>
+                            <div class="stat-value">2</div>
+                            <div class="stat-detail">Generated this month</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Jobs Tracked</div>
+                            <div class="stat-value">12</div>
+                            <div class="stat-detail">Active opportunities</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Pro Status</div>
+                            <div class="stat-value">Active</div>
+                            <div class="stat-detail">Expires: Jan 2027</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Account Health</div>
+                            <div class="stat-value">85%</div>
+                            <div class="stat-detail">Profile completion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TEMPLATES PANEL -->
+                <div class="content-panel" id="templates-panel">
+                    <div class="content-header">
+                        <h1>Resume Templates</h1>
+                        <p>Choose from professional templates</p>
+                    </div>
+                    <div class="resume-list">
+                        <div class="resume-card">
+                            <div class="resume-title">Modern Clean</div>
+                            <div class="resume-details" style="margin: 1rem 0; text-align: center; font-size: 3rem;">
+                                📋
+                            </div>
+                            <div class="resume-details">
+                                Minimalist design perfect for tech roles. ATS-friendly layout with strong typography.
+                            </div>
+                            <div class="resume-actions">
+                                <button class="btn-small">Preview</button>
+                                <button class="btn-small">Use Template</button>
+                            </div>
+                        </div>
+
+                        <div class="resume-card">
+                            <div class="resume-title">Executive Pro</div>
+                            <div class="resume-details" style="margin: 1rem 0; text-align: center; font-size: 3rem;">
+                                🎩
+                            </div>
+                            <div class="resume-details">
+                                Professional design ideal for leadership positions. Highlights impact and achievements.
+                            </div>
+                            <div class="resume-actions">
+                                <button class="btn-small">Preview</button>
+                                <button class="btn-small">Use Template</button>
+                            </div>
+                        </div>
+
+                        <div class="resume-card">
+                            <div class="resume-title">Creative Bold</div>
+                            <div class="resume-details" style="margin: 1rem 0; text-align: center; font-size: 3rem;">
+                                🎨
+                            </div>
+                            <div class="resume-details">
+                                Modern colorful design for creative professionals. Makes your resume stand out.
+                            </div>
+                            <div class="resume-actions">
+                                <button class="btn-small">Preview</button>
+                                <button class="btn-small">Use Template</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- INPUT AREA -->
+            <div class="input-area">
+                <div class="input-form">
+                    <div class="input-wrapper">
+                        <label for="contentInput">Paste a job description or experience to optimize</label>
+                        <textarea id="contentInput" placeholder="Paste job description, work experience, or ask for help..."></textarea>
+                    </div>
+                    <div class="input-actions">
+                        <button class="btn-submit" id="submitBtn">Generate Resume</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard-specific logic -->
+    <script>
+        // THEME TOGGLE
+        const themeToggle = document.getElementById('themeToggle');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const savedTheme = localStorage.getItem('theme') || (prefersDark ? 'dark' : 'light');
+        
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        });
+
+        // SIDEBAR NAVIGATION
+        const sidebarItems = document.querySelectorAll('.sidebar-item');
+        const contentPanels = document.querySelectorAll('.content-panel');
+
+        sidebarItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const panelId = item.getAttribute('data-panel');
+                sidebarItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+                contentPanels.forEach(panel => panel.classList.remove('active'));
+                const targetPanel = document.getElementById(panelId + '-panel');
+                if (targetPanel) targetPanel.classList.add('active');
+            });
+        });
+
+        // NEW RESUME BUTTONS
+        document.querySelectorAll('.new-chat-btn, #newResume').forEach(btn => {
+            btn.addEventListener('click', () => {
+                console.log('Creating new resume...');
+            });
+        });
+
+        // SUBMIT BUTTON
+        document.getElementById('submitBtn').addEventListener('click', async () => {
+            const content = document.getElementById('contentInput').value;
+            if (content.trim()) {
+                if (typeof aiOptimizeResume === 'function') {
+                    try {
+                        const submitBtn = document.getElementById('submitBtn');
+                        const originalText = submitBtn.textContent;
+                        submitBtn.textContent = 'Optimizing...';
+                        submitBtn.disabled = true;
+
+                        const result = await aiOptimizeResume(content, 'Job Title');
+                        
+                        if (result) {
+                            localStorage.setItem('lastResume', JSON.stringify(result));
+                            console.log('Resume optimized successfully:', result);
+                        }
+                        
+                        document.getElementById('contentInput').value = '';
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        
+                    } catch (err) {
+                        console.error('Error optimizing resume:', err);
+                        alert('Error: ' + err.message);
+                        document.getElementById('submitBtn').disabled = false;
+                        document.getElementById('submitBtn').textContent = 'Generate Resume';
+                    }
+                } else {
+                    console.warn('aiOptimizeResume function not found.');
+                    alert('AI module not loaded. Please refresh the page.');
+                }
+            } else {
+                alert('Please enter some content first!');
+            }
+        });
+
+        // TEXTAREA AUTO-RESIZE
+        const textarea = document.getElementById('contentInput');
+        textarea.addEventListener('input', () => {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        });
+
+        // FEATURE INTRO POPUPS - MOBILE OPTIMIZED
+        const introPopup = document.getElementById('introPopup');
+        const introText = document.getElementById('introText');
+        let introTimeout = null;
+        const isMobile = window.innerWidth <= 480;
+
+        const introData = [
+            {
+                target: '#newResume',
+                text: '✨ Create a new resume from scratch or paste a job description to get started!'
+            },
+            {
+                target: '#themeToggle',
+                text: '🌙 Switch between light and dark mode for comfortable viewing'
+            },
+            {
+                target: '#settings',
+                text: '⚙️ Customize your preferences and manage your account settings'
+            }
+        ];
+
+        function showIntro(data) {
+            const targetElement = document.querySelector(data.target);
+            if (!targetElement) {
+                console.warn('Target element not found:', data.target);
+                return;
+            }
+
+            introText.textContent = data.text;
+
+            if (isMobile) {
+                // Mobile: center popup
+                introPopup.style.position = 'fixed';
+                introPopup.style.top = '50%';
+                introPopup.style.left = '50%';
+                introPopup.style.transform = 'translate(-50%, -50%)';
+                introPopup.style.width = 'auto';
+                introPopup.style.maxWidth = 'calc(100vw - 2rem)';
+                introPopup.style.padding = '1rem';
+            } else {
+                // Desktop: position below target
+                const rect = targetElement.getBoundingClientRect();
+                introPopup.style.top = (rect.bottom + 15) + 'px';
+                introPopup.style.left = Math.max(10, rect.left) + 'px';
+                introPopup.style.position = 'fixed';
+                introPopup.style.transform = 'none';
+                introPopup.style.width = 'auto';
+                introPopup.style.padding = '0';
+            }
+
+            introPopup.style.display = 'block';
+
+            // Auto-close after 5 seconds
+            clearTimeout(introTimeout);
+            introTimeout = setTimeout(() => {
+                closeIntro();
+            }, 5000);
+        }
+
+        function closeIntro() {
+            introPopup.style.display = 'none';
+            clearTimeout(introTimeout);
+        }
+
+        function startIntros() {
+            // Check if user has already seen intros
+            if (localStorage.getItem('introsSeen')) {
+                console.log('User has already seen intros');
+                return;
+            }
+
+            let introIndex = 0;
+
+            function showNextIntro() {
+                if (introIndex < introData.length) {
+                    console.log('Showing intro', introIndex + 1);
+                    showIntro(introData[introIndex]);
+                    introIndex++;
+                    // Show next intro after 6 seconds (5s display + 1s gap)
+                    setTimeout(showNextIntro, 6000);
+                } else {
+                    localStorage.setItem('introsSeen', 'true');
+                    console.log('All intros completed');
+                }
+            }
+
+            showNextIntro();
+        }
+
+        // Start intros when dashboard loads
+        console.log('Dashboard loaded on', isMobile ? 'MOBILE' : 'DESKTOP');
+        startIntros();
+
+        // Reset intros function
+        function resetIntros() {
+            localStorage.removeItem('introsSeen');
+            startIntros();
+            console.log('Intros reset! They will show on next reload.');
+        }
+
+        window.resetIntros = resetIntros;
+    </script>
+</body>
+</html>

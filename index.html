@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePro - Onboarding</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #e8eef7 0%, #f5f1e8 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .onboarding-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #e8eef7 0%, #f5f1e8 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 2rem;
+        }
+
+        .onboarding-card {
+            background: linear-gradient(135deg, #fefdfb 0%, #f9f7f3 100%);
+            border: none;
+            border-radius: 30px;
+            padding: 3.5rem;
+            max-width: 650px;
+            width: 100%;
+            text-align: center;
+            color: #2d2d3d;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.02);
+            animation: slideUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(20px);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .onboarding-icon {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(79, 195, 247, 0.15));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: #1a1a2e;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .onboarding-description {
+            font-size: 1.05rem;
+            color: #5a5a6a;
+            margin-bottom: 2.5rem;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 2.5rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.08) 0%, rgba(96, 165, 250, 0.05) 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(79, 195, 247, 0.15);
+            box-shadow: 
+                inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                0 4px 15px rgba(79, 195, 247, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.12) 0%, rgba(96, 165, 250, 0.08) 100%);
+            transform: translateY(-2px);
+            box-shadow: 
+                inset 0 1px 0 rgba(255, 255, 255, 0.6),
+                0 6px 20px rgba(79, 195, 247, 0.12);
+        }
+
+        .feature-icon {
+            font-size: 1.6rem;
+            min-width: 35px;
+        }
+
+        .feature-text {
+            text-align: left;
+            color: #2d2d3d;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            justify-content: center;
+        }
+
+        button {
+            padding: 1rem 2.2rem;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            color: white;
+            flex: 1;
+            max-width: 220px;
+            box-shadow: 
+                0 10px 30px rgba(79, 195, 247, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 15px 40px rgba(79, 195, 247, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            border: 1.5px solid rgba(79, 195, 247, 0.25);
+            color: #2196f3;
+            flex: 1;
+            max-width: 160px;
+            box-shadow: 
+                0 8px 20px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+            border-color: rgba(79, 195, 247, 0.4);
+            transform: translateY(-4px);
+            box-shadow: 
+                0 12px 25px rgba(0, 0, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .progress-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 2.5rem;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.3) 0%, rgba(96, 165, 250, 0.2) 100%);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(79, 195, 247, 0.15);
+        }
+
+        .dot:hover {
+            transform: scale(1.2);
+        }
+
+        .dot.active {
+            background: linear-gradient(135deg, #4fc3f7 0%, #2196f3 100%);
+            width: 32px;
+            border-radius: 6px;
+            box-shadow: 
+                0 4px 15px rgba(79, 195, 247, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .screen-counter {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            color: #8a8a9a;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.6) 100%);
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        @media (max-width: 600px) {
+            .onboarding-card {
+                padding: 2.5rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .onboarding-icon {
+                font-size: 3.5rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                max-width: 100%;
+            }
+
+            .screen-counter {
+                top: 1rem;
+                right: 1rem;
+                font-size: 0.8rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="onboarding-container" id="overlay">
+        <div style="position: relative; width: 100%; display: flex; justify-content: center;">
+            <div class="screen-counter">
+                <span id="screenNumber">1</span> / 5
+            </div>
+
+            <!-- SCREEN 1: Welcome -->
+            <div class="onboarding-card" id="screen-1" style="display: block;">
+                <div class="onboarding-icon">📄</div>
+                <h1>Welcome to ResumePro</h1>
+                <p class="onboarding-description">
+                    Build AI-optimized resumes in minutes and land your dream job.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">✨</span>
+                        <span class="feature-text">AI-powered optimization</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">⚡</span>
+                        <span class="feature-text">Instant resume generation</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎯</span>
+                        <span class="feature-text">Job-specific matching</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="nextScreen()">Get Started</button>
+                    <button class="btn-secondary" onclick="skipOnboarding()">Skip</button>
+                </div>
+                <div class="progress-dots">
+                    <div class="dot active" onclick="goToScreen(1)"></div>
+                    <div class="dot" onclick="goToScreen(2)"></div>
+                    <div class="dot" onclick="goToScreen(3)"></div>
+                    <div class="dot" onclick="goToScreen(4)"></div>
+                    <div class="dot" onclick="goToScreen(5)"></div>
+                </div>
+            </div>
+
+            <!-- SCREEN 2: AI Features -->
+            <div class="onboarding-card" id="screen-2" style="display: none;">
+                <div class="onboarding-icon">🤖</div>
+                <h1>AI-Powered Optimization</h1>
+                <p class="onboarding-description">
+                    Our advanced AI analyzes job descriptions and tailors your resume to match.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">🔍</span>
+                        <span class="feature-text">Smart keyword extraction</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <span class="feature-text">ATS-friendly formatting</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">💡</span>
+                        <span class="feature-text">Smart suggestions</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="nextScreen()">Next</button>
+                    <button class="btn-secondary" onclick="prevScreen()">Back</button>
+                </div>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToScreen(1)"></div>
+                    <div class="dot active" onclick="goToScreen(2)"></div>
+                    <div class="dot" onclick="goToScreen(3)"></div>
+                    <div class="dot" onclick="goToScreen(4)"></div>
+                    <div class="dot" onclick="goToScreen(5)"></div>
+                </div>
+            </div>
+
+            <!-- SCREEN 3: Templates -->
+            <div class="onboarding-card" id="screen-3" style="display: none;">
+                <div class="onboarding-icon">🎨</div>
+                <h1>Professional Templates</h1>
+                <p class="onboarding-description">
+                    Choose from expertly designed templates that impress recruiters.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Modern clean design</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Executive professional style</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✓</span>
+                        <span class="feature-text">Creative bold layouts</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="nextScreen()">Next</button>
+                    <button class="btn-secondary" onclick="prevScreen()">Back</button>
+                </div>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToScreen(1)"></div>
+                    <div class="dot" onclick="goToScreen(2)"></div>
+                    <div class="dot active" onclick="goToScreen(3)"></div>
+                    <div class="dot" onclick="goToScreen(4)"></div>
+                    <div class="dot" onclick="goToScreen(5)"></div>
+                </div>
+            </div>
+
+            <!-- SCREEN 4: Cover Letters -->
+            <div class="onboarding-card" id="screen-4" style="display: none;">
+                <div class="onboarding-icon">✉️</div>
+                <h1>Generate Cover Letters</h1>
+                <p class="onboarding-description">
+                    Create compelling cover letters in seconds with AI assistance.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">⚡</span>
+                        <span class="feature-text">One-click generation</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">✨</span>
+                        <span class="feature-text">Personalized for each job</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📝</span>
+                        <span class="feature-text">Edit and customize easily</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="nextScreen()">Next</button>
+                    <button class="btn-secondary" onclick="prevScreen()">Back</button>
+                </div>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToScreen(1)"></div>
+                    <div class="dot" onclick="goToScreen(2)"></div>
+                    <div class="dot" onclick="goToScreen(3)"></div>
+                    <div class="dot active" onclick="goToScreen(4)"></div>
+                    <div class="dot" onclick="goToScreen(5)"></div>
+                </div>
+            </div>
+
+            <!-- SCREEN 5: Ready to Go -->
+            <div class="onboarding-card" id="screen-5" style="display: none;">
+                <div class="onboarding-icon">🚀</div>
+                <h1>You're All Set!</h1>
+                <p class="onboarding-description">
+                    Start creating amazing resumes and land your next opportunity.
+                </p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <span class="feature-icon">📊</span>
+                        <span class="feature-text">Track your job applications</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">📈</span>
+                        <span class="feature-text">Monitor resume performance</span>
+                    </div>
+                    <div class="feature-item">
+                        <span class="feature-icon">🎯</span>
+                        <span class="feature-text">Get success tips & guidance</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="finishOnboarding()">Start Now</button>
+                </div>
+                <div class="progress-dots">
+                    <div class="dot" onclick="goToScreen(1)"></div>
+                    <div class="dot" onclick="goToScreen(2)"></div>
+                    <div class="dot" onclick="goToScreen(3)"></div>
+                    <div class="dot" onclick="goToScreen(4)"></div>
+                    <div class="dot active" onclick="goToScreen(5)"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScreen = 1;
+        const totalScreens = 5;
+
+        function goToScreen(screenNumber) {
+            // Hide all screens
+            for (let i = 1; i <= totalScreens; i++) {
+                document.getElementById(`screen-${i}`).style.display = 'none';
+            }
+            // Show selected screen
+            document.getElementById(`screen-${screenNumber}`).style.display = 'block';
+            currentScreen = screenNumber;
+            document.getElementById('screenNumber').textContent = screenNumber;
+            updateProgressDots();
+        }
+
+        function nextScreen() {
+            if (currentScreen < totalScreens) {
+                goToScreen(currentScreen + 1);
+            }
+        }
+
+        function prevScreen() {
+            if (currentScreen > 1) {
+                goToScreen(currentScreen - 1);
+            }
+        }
+
+        function updateProgressDots() {
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index + 1 === currentScreen) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        function skipOnboarding() {
+            finishOnboarding();
+        }
+
+        function finishOnboarding() {
+            const overlay = document.getElementById('overlay');
+            overlay.style.transition = 'all 0.4s ease-out';
+            overlay.style.opacity = '0';
+            overlay.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                localStorage.setItem('onboardShown', 'true');
+                window.location.href = 'dashboard.html';
+            }, 400);
+        }
+
+        // Initialize
+        updateProgressDots();
+    </script>
+</body>
+</html>

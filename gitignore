@@ -1,0 +1,41 @@
+# OS Files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE Files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Node (if you add node modules later)
+node_modules/
+package-lock.json
+yarn.lock
+npm-debug.log
+
+# Build Files
+dist/
+build/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+*.pem
+*.key
+
+# Backup Files
+*.backup
+*.bak
+*~
+
+# OS Specific
+.AppleDouble
+.LSOverride
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
